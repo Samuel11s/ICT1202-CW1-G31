@@ -1,0 +1,5 @@
+# Tell Git to ignore specific files and directories in this repository
+# These files remain on each user's local machine and won't be tracked or uploaded to GitHub
+
+# Ignore all files with the .exe extension.
+*.exe
