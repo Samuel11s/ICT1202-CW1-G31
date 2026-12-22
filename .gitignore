@@ -1,5 +1,21 @@
 # Tell Git to ignore specific files and directories in this repository
 # These files remain on each user's local machine and won't be tracked or uploaded to GitHub
 
-# Ignore all files with the .exe extension.
+# Ignore all files with the .exe extension, compiled files - never commit these
 *.exe
+*.o
+*.obj
+*.out
+a.out
+
+# IDE build folders (Code::Blocks, Dev-C++, VS Code)
+bin/
+obj/
+*.layout
+*.depend
+.vscode/
+
+# System files
+Thumbs.db
+desktop.ini
+.DS_Store
