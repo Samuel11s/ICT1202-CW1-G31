@@ -1,0 +1,7 @@
+Name: Nawangoye Jovia Eden
+Registration Number: VU-BBC-2607-3306-DAY
+GitHub Username: itsjovia67-prog
+Group: 31
+
+Contribution:
+I designed the flowchart for the system and uploaded it to the design folder as Flowchart.jpeg. The flowchart shows the step-by-step process/flow of the system for our ICT1202 Coursework 1 project.
