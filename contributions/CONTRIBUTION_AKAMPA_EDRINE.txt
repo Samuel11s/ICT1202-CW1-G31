@@ -1,4 +1,4 @@
-ame: AKAMPA EDRINE
+Name: AKAMPA EDRINE
 Reg. number: VU-BIT-2607-2638-DAY
 Role: tester 
 
