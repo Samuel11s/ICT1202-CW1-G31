@@ -1,0 +1,11 @@
+Name: MURIISA ABEL
+Reg.no: VU-BSF-2607-3914-DAY
+Role: coder.
+
+What I produced:
+    - Cloned the repository
+    - Created my contribution file
+    -others to be completed throughout the coursework
+
+My main commits:
+    -(to be completed at the end of the coursework)
