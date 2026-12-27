@@ -25,6 +25,32 @@ Group: D-G31
 ||Generate Receipt No: random 1000 to 9999 for every successful slip|Final Slip: "Thank you!<br />keep this  slip."|
 
 
+RULES - Case 6, Version F (Boda-boda Fare Calculator)
+
+R1 - Monthly pass: if monthly = 1, trip fare = 0, waiting charge = 0,
+     total = 0. Distance and waiting time are not asked.
+R2 - Trip fare: if monthly = 0, trip fare = distance (km) x 800 UGX.
+R3 - Waiting charge (monthly = 0 only, both ends included):
+     0 to 5 min = 0 UGX
+     6 to 15 min = 1,000 UGX
+     16 to 30 min = 2,000 UGX
+     31 to 60 min = 3,500 UGX
+R4 - Total: total = trip fare + waiting charge.
+R5 - Validation (all inputs are whole numbers):
+     - monthly must be 1 or 0 (checked first)
+     - if monthly = 0: distance 1 to 40 km, then waiting 0 to 60 min
+     Any other value: error message naming the wrong input, no slip.
+
+Our extension:
+E1 - Every slip shows a receipt number from 1000 to 9999.
+
+Values to test:
+- Band limits: 5/6, 15/16, 30/31 min
+- Valid limits: 1 and 40 km, 0 and 60 min
+- Just outside (rejected): 0 and 41 km, -1 and 61 min, monthly = 2
+
+
+
 
 Boundaries to watch: 5/6, 15/16, 30/31, 1/40, 0/60RULES - Case 6, Version F:
 
