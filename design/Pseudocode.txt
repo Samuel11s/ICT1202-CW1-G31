@@ -1,0 +1,72 @@
+PSEUDOCODE - Case 6, Version F - Boda-boda Fare Calculator
+Client: Boda-boda Stage Chairperson
+
+START
+  RATE_PER_KM = 800
+  PASS_FARE = 0
+  WAIT_0_TO_5 = 0
+  WAIT_6_TO_15 = 1000
+  WAIT_16_TO_30 = 2000
+  WAIT_31_TO_60 = 3500
+
+  OUTPUT "TUSITUKIRE BODA-BODA - GROUP D-G31"
+  OUTPUT "BODA-BODA FARE CALCULATOR"
+  OUTPUT "Enter receipt number (1000 to 9999): "
+  INPUT receipt_number
+
+  IF receipt_number < 1000 OR receipt_number > 9999 THEN
+    OUTPUT "Error: Receipt number must be from 1000 to 9999. No slip is printed."
+  ELSE
+    OUTPUT "Are you a monthly pass holder?"
+    OUTPUT "Enter 1 for yes or 0 for No: "
+    INPUT pass_holder
+
+    IF pass_holder < 0 OR pass_holder > 1 THEN
+      OUTPUT "Error: Monthly pass holder must be 1 or 0. No slip is printed."
+    ELSE
+      OUTPUT "Enter distance (km) 1 to 40: "
+      INPUT distance
+
+      IF distance < 1 OR distance > 40 THEN
+        OUTPUT "Error: Distance must be from 1 to 40 km. No slip is printed."
+      ELSE
+        OUTPUT "Enter waiting time (minutes) 0 to 60: "
+        INPUT waiting_time
+
+        IF waiting_time < 0 OR waiting_time > 60 THEN
+          OUTPUT "Error: Waiting time must be 0 to 60 minutes. No slip is printed."
+        ELSE
+          IF pass_holder = 1 THEN
+            trip_fare = PASS_FARE
+            waiting_charge = PASS_FARE
+          ELSE
+            trip_fare = distance * RATE_PER_KM
+
+            IF waiting_time >= 0 AND waiting_time <= 5 THEN
+              waiting_charge = WAIT_0_TO_5
+            ELSE IF waiting_time >= 6 AND waiting_time <= 15 THEN
+              waiting_charge = WAIT_6_TO_15
+            ELSE IF waiting_time >= 16 AND waiting_time <= 30 THEN
+              waiting_charge = WAIT_16_TO_30
+            ELSE
+              waiting_charge = WAIT_31_TO_60
+            END IF
+          END IF
+
+          total = trip_fare + waiting_charge
+
+          OUTPUT "---------- FARE SLIP ----------"
+          OUTPUT "TUSITUKIRE BODA-BODA - GROUP D-G31"
+          OUTPUT "Receipt No: ", receipt_number
+          OUTPUT "Monthly pass holder: ", pass_holder
+          OUTPUT "Distance (km): ", distance
+          OUTPUT "Waiting time (minutes): ", waiting_time
+          OUTPUT "Trip fare (UGX): ", trip_fare
+          OUTPUT "Waiting charge (UGX): ", waiting_charge
+          OUTPUT "Total to pay (UGX): ", total
+          OUTPUT "Thank you for using our service! Keep this slip."
+        END IF
+      END IF
+    END IF
+  END IF
+END
