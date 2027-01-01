@@ -1,9 +1,12 @@
 Name: AKAMPA EDRINE
 Reg. number: VU-BIT-2607-2638-DAY
-Role: tester 
+Role: Tester
 
 What I produced:
-    -(to be completed at the end of the coursework)
+- Tested Row 8 (personal test row) of the Boda-boda Fare Calculator.
+- Inputs used: distance 0, stage 12, waiting time 61.
+- Verified the program rejects waiting time above 60 and prints no fare slip or total.
+- Saved test evidence as tests/row8.png and tests/row8_Akampa.png.
 
 My main commits:
-    -(to be completed at the end of the coursework)
+- 551b759 Akampa Tester: add row8 test evidence
