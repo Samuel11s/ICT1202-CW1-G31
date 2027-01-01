@@ -69,3 +69,47 @@ int main(void) {
             printf("Error: Waiting time %d is invalid. Waiting time must be a whole number from 0 to 60 minutes. No slip is printed.\n", waiting);
             return 1;
         }
+                // PROCESS: Trip fare
+        fare = distance * RATE_PER_KM;
+
+        // PROCESS: Waiting charge by band - "a to b" includes both a and b
+        if (waiting <= 5) {
+            waiting_charge = WAIT_0_5;
+        } else if (waiting <= 15) {
+            waiting_charge = WAIT_6_15;
+        } else if (waiting <= 30) {
+            waiting_charge = WAIT_16_30;
+        } else {
+            waiting_charge = WAIT_31_60;
+        }
+
+        total = fare + waiting_charge;
+    }
+
+    // OUTPUT: Slip - every expected value appears
+    printf("\n---------- FARE SLIP ----------\n");
+    printf("Receipt No         : %d\n", receipt_no);
+    printf("Monthly pass holder: %d\n", monthly);
+    if (monthly == MONTHLY_YES) {
+        printf("Distance (km)      : - (Pass holder)\n");
+        printf("Waiting (minutes)  : - (Pass holder)\n");
+    } else {
+        printf("Distance (km)      : %d\n", distance);
+        printf("Waiting (minutes)  : %d\n", waiting);
+    }
+    printf("------------------------------\n");
+    printf("Trip fare          : %d UGX\n", fare);
+    printf("Waiting charge     : %d UGX\n", waiting_charge);
+    printf("Total to pay       : %d UGX\n", total);
+    printf("------------------------------\n");
+    printf("Thank you! Keep this slip.\n");
+
+    if (monthly == MONTHLY_YES) {
+        printf("Note: Monthly Pass - No charge. Show pass to rider.\n");
+    }
+    if (monthly == MONTHLY_NO && waiting >= 31) {
+        printf("Note: Long wait - confirm waiting charge with rider.\n");
+    }
+
+    return 0;
+}
