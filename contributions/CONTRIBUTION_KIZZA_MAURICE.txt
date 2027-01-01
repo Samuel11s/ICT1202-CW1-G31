@@ -3,7 +3,7 @@ Reg. number: VU-BIT-2606-2334-DAY
 Role: Coder
 
 What I produced:
-    -(to be completed at the end of the coursework)
+    -(i made part of the src code and also made a screenshot according the last digit of my registration number)
 
 My main commits:
-    -(to be completed at the end of the coursework)
+    -(src code and the screenshot of my last registration number after building and running the src code)
